@@ -16,4 +16,8 @@ jobs:
       - name: Build
         run: |
           MC=${{ matrix.mc }}
-          YARN=$(curl -sf https://meta.fabricmc.net/v2/versions/yar
+          YARN=$(curl -sf https://meta.fabricmc.net/v2/versions/yarn/$MC | jq -r '.[0].version')
+          API=$(curl -sfG https://api.modrinth.com/v2/project/fabric-api/version --data-urlencode "game_versions=[\"$MC\"]" | jq -r '.[0].version_number')
+          gradle build -Pmc=$MC -Pyarn=$YARN -Papi=$API
+      - uses: actions/upload-artifact@v4
+        with: { name: 'sunshine-${{ matrix.mc }}', path: build/libs/*.jar }
