@@ -1,0 +1,13 @@
+plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
+version = "1.0.0+${mc}"
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings "net.fabricmc:yarn:${yarn}:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${api}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    inputs.property 'mc', mc
+    filesMatching('fabric.mod.json') { expand 'mc': mc }
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "sunshine",
+  "version": "1.0.0",
+  "name": "Sunshine Client",
+  "icon": "assets/sunshine/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["sunshine.SunshineClient"] },
+  "depends": { "minecraft": "${mc}", "fabricloader": ">=0.15.0", "fabric-api": "*" }
+}
